@@ -1,3 +1,2 @@
-# Stadium-booking
-Stadium concert/match ticket reservation website
-Une plateforme de réservation de concerts qui permet aux utilisateurs de choisir leurs places en fonction de l'expérience qu'ils recherchent et de visualiser leur environnement avant de réserver.
+# Concert-booking
+Une plateforme de réservation de concerts qui permet aux utilisateurs de choisir leurs places et de visualiser leur salle avant de réserver.
