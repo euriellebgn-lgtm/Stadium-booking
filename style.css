@@ -170,7 +170,7 @@ select {
       rgba(46, 16, 101, 0.65) 55%,
       var(--bg-dark) 100%
     ),
-    url("images/concert_image.png") center/cover no-repeat;
+    url("concert_image.png") center/cover no-repeat;
   padding-bottom: 7.5rem;
 }
 
