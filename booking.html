@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo Réservation</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body>
+
+  <header class="navbar solid-nav">
+    <a href="index.html" class="logo">✦ Echo</a>
+    <nav class="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="upcoming.html">Concerts</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline">Connexion</a>
+    </div>
+  </header>
+
+  <main class="booking-page">
+
+    <section class="booking-intro">
+      <p class="booking-step" id="booking-venue">Salle Echo</p>
+      <h1 id="booking-title">Réservation</h1>
+      <p class="muted" id="booking-meta"></p>
+      <p class="muted">Cliquez sur un siège pour l'ajouter à votre panier.</p>
+    </section>
+
+    <div class="booking-layout">
+
+      <!-- Plan de salle -->
+      <section class="panel seat-map">
+        <div class="seat-map-inner">
+          <div class="stage">Scène</div>
+
+          <div id="venue-map">
+
+            <p class="map-label">Fosse debout</p>
+            <div class="category-zone fosse-zone wide" data-category="fosse">
+              <div class="zone-head">Fosse <span class="zone-price" data-price-of="fosse"></span></div>
+              <div class="seat-grid" data-section="fosse" data-name="Fosse" data-rows="3" data-cols="18"></div>
+            </div>
+
+            <p class="map-label">Gradins assis</p>
+            <div class="map-row">
+              <div class="category-zone" data-category="cat1">
+                <div class="zone-head">Cat. 1</div>
+                <div class="seat-grid" data-section="cat1-gauche" data-name="Catégorie 1 — Gauche" data-rows="5" data-cols="6"></div>
+              </div>
+
+              <div class="category-zone" data-category="vip">
+                <div class="zone-head">Carré Or / VIP <span class="zone-price" data-price-of="vip"></span></div>
+                <div class="seat-grid" data-section="vip" data-name="Carré Or / VIP" data-rows="5" data-cols="12"></div>
+              </div>
+
+              <div class="category-zone" data-category="cat1">
+                <div class="zone-head">Cat. 1</div>
+                <div class="seat-grid" data-section="cat1-droite" data-name="Catégorie 1 — Droite" data-rows="5" data-cols="6"></div>
+              </div>
+            </div>
+
+            <div class="aisle"><span class="map-label">Allée centrale</span></div>
+
+            <div class="map-row">
+              <div class="category-zone" data-category="cat2">
+                <div class="zone-head">Catégorie 2  Ouest</div>
+                <div class="seat-grid" data-section="cat2-ouest" data-name="Catégorie 2 — Ouest" data-rows="4" data-cols="11"></div>
+              </div>
+
+              <div class="category-zone" data-category="cat2">
+                <div class="zone-head">Catégorie 2  Est</div>
+                <div class="seat-grid" data-section="cat2-est" data-name="Catégorie 2 — Est" data-rows="4" data-cols="11"></div>
+              </div>
+            </div>
+
+            <p class="map-label">Balcon panoramique</p>
+            <div class="category-zone balcony-zone wide" data-category="cat3">
+              <div class="zone-head">Catégorie 3  Balcon <span class="zone-price" data-price-of="cat3"></span></div>
+              <div class="seat-grid" data-section="cat3" data-name="Catégorie 3 — Balcon" data-rows="3" data-cols="26"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Légende + aide -->
+      <aside class="booking-aside">
+        <div class="panel">
+          <h2>Catégories &amp; tarifs</h2>
+          <p class="panel-hint">Cliquez sur une catégorie pour la retrouver sur le plan.</p>
+
+          <div class="legend-list">
+            <button type="button" class="legend-item" data-category="vip">
+              <span class="legend-color"></span>
+              <span class="legend-text"><strong>Carré Or / VIP</strong><small>Centre scène · visibilité optimale</small></span>
+              <span class="legend-price" data-price-of="vip"></span>
+            </button>
+            <button type="button" class="legend-item" data-category="cat1">
+              <span class="legend-color"></span>
+              <span class="legend-text"><strong>Catégorie 1</strong><small>Ailes · proche de la scène</small></span>
+              <span class="legend-price" data-price-of="cat1"></span>
+            </button>
+            <button type="button" class="legend-item" data-category="cat3">
+              <span class="legend-color"></span>
+              <span class="legend-text"><strong>Catégorie 3</strong><small>Balcon panoramique</small></span>
+              <span class="legend-price" data-price-of="cat3"></span>
+            </button>
+            <button type="button" class="legend-item" data-category="cat2">
+              <span class="legend-color"></span>
+              <span class="legend-text"><strong>Catégorie 2</strong><small>Gradins · vue d'ensemble</small></span>
+              <span class="legend-price" data-price-of="cat2"></span>
+            </button>
+            <button type="button" class="legend-item" data-category="fosse">
+              <span class="legend-color"></span>
+              <span class="legend-text"><strong>Fosse</strong><small>Devant la scène · immersion totale</small></span>
+              <span class="legend-price" data-price-of="fosse"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Comment réserver ?</h2>
+          <ol class="help-steps">
+            <li>Cliquez sur un siège.</li>
+            <li>Confirmez son ajout.</li>
+            <li>Retrouvez vos places et le total dans le panier en bas.</li>
+            <li>Confirmez le panier pour finaliser la réservation.</li>
+          </ol>
+          <div class="state-legend">
+            <span><i class="state-taken"></i> Indisponible</span>
+            <span><i class="state-cart"></i> Dans votre panier</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modale : ajout d'un siège -->
+  <div class="modal-overlay" id="seat-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="panel modal-box">
+      <p class="booking-step">Votre sélection</p>
+      <h2 id="modal-title">Ajouter cette place ?</h2>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+
+      <div class="modal-summary">
+        <div><span>Catégorie</span><strong id="modal-category"></strong></div>
+        <div><span>Siège</span><strong id="modal-seat"></strong></div>
+        <div><span>Prix</span><strong class="price" id="modal-price"></strong></div>
+      </div>
+      <p class="panel-hint">Cette place ne sera réservée qu'après confirmation du panier.</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="modal-cancel">Annuler</button>
+        <button type="button" class="btn-primary" id="modal-add">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale : billet -->
+  <div class="modal-overlay" id="ticket-modal" hidden>
+    <div class="panel modal-box ticket-box">
+      <button type="button" class="modal-close" id="ticket-close" aria-label="Fermer">✕</button>
+      <h2>Votre billet</h2>
+      <p class="muted">Salle Echo · Confirmation de réservation</p>
+
+      <div class="ticket-paper">
+        <div class="ticket-ref"><small>RÉFÉRENCE</small><strong id="ticket-reference"></strong></div>
+        <div id="ticket-qr"></div>
+        <div class="ticket-lines">
+          <strong>Détail de votre réservation</strong>
+          <div id="ticket-seats"></div>
+          <div class="ticket-total"><span>Total</span><span id="ticket-total"></span></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary btn-block" id="ticket-print">Imprimer mon billet</button>
+      <p class="panel-hint">Conservez ce billet pour accéder à votre concert.</p>
+    </div>
+  </div>
+
+  <!-- Panier fixe -->
+  <section class="cart-bar">
+    <div class="cart-inner">
+      <div class="cart-main">
+        <div class="cart-title">Mon panier <span class="badge" id="cart-count">0 place</span></div>
+        <div class="cart-items" id="cart-items">Aucune place ajoutée pour le moment.</div>
+      </div>
+      <div class="cart-checkout">
+        <div class="cart-total"><small>Total</small><strong id="cart-total">0 €</strong></div>
+        <button type="button" class="btn-primary" id="checkout-btn" disabled>Confirmer la réservation</button>
+      </div>
+    </div>
+    <p class="cart-feedback" id="cart-feedback" hidden></p>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>

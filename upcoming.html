@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo — Prochains concerts</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header class="navbar solid-nav">
+      <a href="index.html" class="logo">✦ Echo</a>
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="upcoming.html">Concerts</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline">Connexion</a>
+      </div>
+    </header>
+
+  <main>
+    <section class="principal">
+      <h1>NOS PROCHAINS CONCERTS</h1>
+      <form class="search-bar" id="search-form">
+        <input type="text" id="filter-artist" placeholder="Artiste ou groupe" />
+        <input type="date" id="filter-date" />
+        <input type="text" id="filter-location" placeholder="Ville ou salle" />
+        <button type="submit" class="btn-primary">RECHERCHER</button>
+      </form>
+    </section>
+
+    <section class="concerts-grid" id="concerts-track"></section>
+    <!--JavaScript-->
+  </main>
+
+  <footer class="footer" id="contact">
+    <p>Echo — Billetterie Concert · Contact : </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
