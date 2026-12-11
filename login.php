@@ -1,48 +1,50 @@
 <?php
-require_once "config.php";
+require_once 'config.php';
 
-$error = '';
+// CONNEXION : on cherche l'utilisateur par son email puis on vérifie le mot de passe haché
+if (isset($_POST['connexion'])) {
+    $email        = trim(strtolower($_POST['email'] ?? ''));
+    $mot_de_passe = $_POST['mot_de_passe'] ?? '';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $email    = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    $stmt = $pdo->prepare("SELECT * FROM utilisateur WHERE email = :email");
+    $stmt = $pdo->prepare("SELECT id_utilisateur, nom, role, mot_de_passe_hash FROM utilisateur WHERE email = :email");
     $stmt->execute([':email' => $email]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $utilisateur = $stmt->fetch();
 
-    if ($user) {
-        $hash = $user['mot_de_passe_hash'];
-        if (password_verify($password, $hash)) {
-            session_regenerate_id(true);
-            $_SESSION['email']          = $user['email'];
-            $_SESSION['role']           = $user['role'];
-            $_SESSION['nom']            = $user['nom'];
-            $_SESSION['prenom']         = $user['prenom'];
-            $_SESSION['id_utilisateur'] = $user['id_utilisateur'];
-
-            $stmt->closeCursor();
-
-            if ($user['role'] === 'ADMIN') {
-                header("Location: admin.php");
-            } elseif ($user['role'] === 'MANAGER') {
-                header("Location: manager_index.php");
-            } else {
-                header("Location: index.php");
-            }
-            exit();
-        } else {
-            $error = "Mot de passe incorrect.";
-        }
-    } else {
-        $error = "Email introuvable.";
+    if (!$utilisateur || !password_verify($mot_de_passe, $utilisateur['mot_de_passe_hash'])) {
+        die("❌ Email ou mot de passe incorrect. <a href='login.html'>Réessayer</a>");
     }
-    if (isset($stmt)) $stmt->closeCursor();
+
+    $_SESSION['id_utilisateur'] = $utilisateur['id_utilisateur'];
+    $_SESSION['nom']            = $utilisateur['nom'];
+    $_SESSION['role']           = $utilisateur['role'];
+    setcookie('connecte', '1', 0, '/');
+    setcookie('admin', '1', 0, '/');
+
+    // L'admin arrive sur la gestion des concerts, un client revient sur l'accueil
+    if ($utilisateur['role'] === 'ADMIN') {
+        header('Location: formulaire_concert.php');
+    } else {
+        setcookie('admin', '', time() - 3600, '/');
+        header('Location: index.html');
+    } 
+    exit();
 }
 
-// Affiche l'erreur et propose un retour si la connexion a échoué
-if (!empty($error)) {
-    echo "<p>" . htmlspecialchars($error) . "</p>";
-    echo '<a href="login.html">Retour à la connexion</a>';
+if (isset($_POST['inscription'])) {
+    $stmt = $pdo->prepare("INSERT INTO utilisateur (nom, prenom, email, mot_de_passe_hash, role) VALUES (:nom, :prenom, :email, :hash, 'CLIENT')");
+    try {
+        $stmt->execute([
+            ':nom' => trim($_POST['nom']),
+            ':prenom' => trim($_POST['prenom']),
+            ':email' => trim(strtolower($_POST['email'])),
+            ':hash' => password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT),
+        ]);
+    } catch (PDOException $e) {
+        die("❌ Cet email est déjà utilisé. <a href='login.html'>Réessayer</a>");
+    }
+    header('Location: login.html');
+    exit();
 }
+header('Location: login.html');
+exit();
 ?>

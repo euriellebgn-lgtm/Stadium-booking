@@ -1,22 +1,32 @@
 <?php
     require_once "config.php";
+    exiger_admin();
 ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
     <head>
         <meta charset="utf-8"/>
         <title>Formulaire : Artiste</title>
+        <link rel="stylesheet" href="admin.css" />
+        <link rel="stylesheet" href="style.css" />
         <link rel="stylesheet" href="css/style1.css"/>
         <link rel="stylesheet" href="fontawesome/css/all.min.css">
         <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
         <link rel="stylesheet" href="https://googleapis.com"/>
-    </head>
+    </head> 
     <body>
         <header class="top">
             <p><b>BIENVENUE! <?php echo isset($_SESSION['nom']) ? htmlspecialchars($_SESSION['nom']) : ''; ?></b></p>
         </header>
         <div class="layout">
             <aside class="sidebar-mini"> 
+                <a href="index.html">Accueil</a> |
+                <a href="formulaire_concert.php">Concerts</a> |
+                <a href="formulaire_utilisateur.php">Utilisateurs</a> |
+                <a href="formulaire_salle.php">Salles</a> |
+                <a href="formulaire_artiste.php">Artistes</a> |
+                <a href="logout.php">Déconnexion</a>
+            </aside>
             
             </aside>
             <nav class="sidebar-menu form-container">

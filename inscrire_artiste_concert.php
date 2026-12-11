@@ -1,5 +1,7 @@
 <?php
     require_once "config.php";
+    exiger_admin();
+
     $artiste_id = $_POST['id_artiste'] ?? null;
     $concert_id = $_POST['id_concert'] ?? null;
     $ordre_passage = $_POST['ordre_passage'] ?? null;
@@ -10,5 +12,5 @@
         ':id_concert' => $concert_id,
         ':ordre_passage' => $ordre_passage
     ]);
-    header("Location: manager_index.php");
+    header("Location: formulaire_artiste.php");
 ?>

@@ -481,7 +481,7 @@ select {
 .auth-card {
   position: relative;
   overflow: hidden;
-  width: 768px;
+  width: 950px;
   max-width: 100%;
   min-height: 480px;
   background: white;
@@ -503,7 +503,6 @@ select {
 
 .auth-card h1 {
   font-size: 1.8rem;
-  color:var(--pink-accent);
 }
 
 .auth-card span,
@@ -553,6 +552,8 @@ select {
   width: 50%;
   height: 100%;
 }
+
+.form-panel h1 {color:var(--pink-accent);}
 
 .sign-in {
   z-index: 2;

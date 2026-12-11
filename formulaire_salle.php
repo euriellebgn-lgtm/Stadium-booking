@@ -1,15 +1,14 @@
 <?php
     require_once "config.php";
+    exiger_admin();
 ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
     <head>
         <meta charset="utf-8"/>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="admin.css" />
         <title>Formulaire : Salle</title>
-        <link rel="stylesheet" href="css/style1.css"/>
-        <link rel="stylesheet" href="fontawesome/css/all.min.css">
-        <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
-        <link rel="stylesheet" href="https://googleapis.com"/>
     </head>
     <body>
         <header class="top">
@@ -17,7 +16,11 @@
         </header>
         <div class="layout">
             <aside class="sidebar-mini"> 
-            
+                <a href="index.html">Accueil</a> |
+                <a href="formulaire_concert.php">Concerts</a> |
+                <a href="formulaire_utilisateur.php">Utilisateurs</a> |
+                <a href="formulaire_salle.php">Salles</a> |
+                <a href="logout.php">Déconnexion</a>
             </aside>
             <nav class="sidebar-menu form-container">
                 <u><h2>Formulaire d'ajout d'une salle</h2></u>
@@ -49,7 +52,7 @@
 
                     <div>
                         <button type="submit" class="btn-form" name="valider">Ajouter</button>
-                        <button type="reset" class="btn-form btn-secondary" onclick="window.location.href='index.php';">Annuler</button>
+                        <button type="reset" class="btn-form btn-secondary" onclick="window.location.href='formulaire_salle.php';">Annuler</button>
                     </div>
                 </form>
             </nav>

@@ -1,4 +1,3 @@
-create database base_de_donnee ;
 CREATE TABLE utilisateur (
     id_utilisateur INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
@@ -7,7 +6,7 @@ CREATE TABLE utilisateur (
     mot_de_passe_hash VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'CLIENT',
     date_creation TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT chk_utilisateur_role CHECK (role IN ('CLIENT', 'MANAGER', 'ADMIN'))
+    CONSTRAINT chk_utilisateur_role CHECK (role IN ('CLIENT', 'ADMIN'))
 );
 
 CREATE TABLE artiste (
@@ -15,12 +14,7 @@ CREATE TABLE artiste (
     nom_scene VARCHAR(150) NOT NULL UNIQUE,
     genre_musical VARCHAR(100),
     biographie TEXT,
-    photo_url VARCHAR(500),
-    id_manager INTEGER NOT NULL,
-    CONSTRAINT fk_artiste_manager 
-        FOREIGN KEY (id_manager) REFERENCES utilisateur(id_utilisateur)
-        ON DELETE RESTRICT 
-        ON UPDATE CASCADE
+    photo_url VARCHAR(500)
 );
 
 CREATE TABLE salle (
@@ -41,6 +35,7 @@ CREATE TABLE concert (
     date_heure_fin TIMESTAMPTZ NOT NULL,
     statut VARCHAR(20) NOT NULL DEFAULT 'BROUILLON',
     id_salle INTEGER NOT NULL,
+    affiche_url VARCHAR(500)
     CONSTRAINT chk_concert_dates CHECK (date_heure_fin > date_heure_debut),
     CONSTRAINT chk_concert_statut CHECK (statut IN ('BROUILLON', 'PUBLIE', 'ANNULE', 'TERMINE')),
     CONSTRAINT fk_concert_salle 
@@ -87,6 +82,8 @@ CREATE TABLE billet (
     statut VARCHAR(20) NOT NULL DEFAULT 'VALIDE',
     id_categorie INTEGER NOT NULL,
     id_acheteur INTEGER NOT NULL,
+    place VARCHAR(60),
+    siege VARCHAR(30),
     CONSTRAINT chk_billet_statut CHECK (statut IN ('VALIDE', 'UTILISE', 'REMBOURSE')),
     CONSTRAINT fk_billet_categorie 
         FOREIGN KEY (id_categorie) REFERENCES categorie_billet(id_categorie)
@@ -101,7 +98,6 @@ CREATE TABLE billet (
 CREATE INDEX idx_concert_statut_date ON concert(statut, date_heure_debut);
 CREATE INDEX idx_salle_ville ON salle(ville);
 CREATE INDEX idx_billet_acheteur ON billet(id_acheteur);
-CREATE INDEX idx_artiste_manager ON artiste(id_manager);
 CREATE INDEX idx_categorie_concert ON categorie_billet(id_concert);
 
 CREATE OR REPLACE FUNCTION decrementer_quantite_restante() 
@@ -179,8 +175,6 @@ CREATE TRIGGER trigger_verifier_salle_libre
     FOR EACH ROW
     EXECUTE FUNCTION verifier_salle_libre();
 
-ALTER TABLE concert ADD COLUMN affiche_url VARCHAR(500);
-Select * from salle;
 
 CREATE OR REPLACE FUNCTION verifier_max_artistes_par_concert()
 RETURNS TRIGGER AS $vma$
@@ -198,5 +192,8 @@ CREATE TRIGGER trigger_verifier_max_artistes_par_concert
     FOR EACH ROW
     EXECUTE FUNCTION verifier_max_artistes_par_concert();
 
-ALTER TABLE concert_artiste ADD CONSTRAINT chk_artiste_unique_per_concert UNIQUE (id_concert, id_artiste, ordre_passage);
-ALTER TABLE concert_artiste ADD COLUMN ordre_passage CHECK (ordre_passage >= 1 AND ordre_passage <= 10) DEFAULT 1;
+
+-- Compte administrateur de départ (mot de passe : Admin123!)
+INSERT INTO utilisateur (nom, prenom, email, mot_de_passe_hash, role)
+VALUES ('Admin', 'Echo', 'admin@exemple.fr', '$2y$10$HIQjRiBjhdazgH1EyG8wGeeClZ9RrMd5mOZ4tlJ/ofbwxErQs35JK', 'ADMIN');
+/*Le hash équivaut à Admin123! */

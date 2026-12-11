@@ -1,11 +1,7 @@
 const concert = getConcertFromUrl();
 
 // Sièges déjà occupés au départ (montrer l'état "indisponible")
-const INITIAL_RESERVED = [
-  'vip-r2-s4', 'vip-r2-s5', 'vip-r4-s8', 'fosse-r1-s7', 'fosse-r2-s7',
-  'cat1-gauche-r3-s2', 'cat1-droite-r3-s5', 'cat2-ouest-r2-s3',
-  'cat2-est-r3-s9', 'cat3-r2-s12', 'cat3-r2-s13', 'cat3-r3-s20'
-];
+const INITIAL_RESERVED = ['vip-r2-s4'];
 
 // Réservations confirmées dans ce navigateur, séparées pour chaque concert
 const STORAGE_KEY = `echo-reserved-seats-${concert.id}`;
@@ -16,9 +12,9 @@ let pendingSeat = null;
 function loadSavedSeats() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
   catch (error) { return []; }
-}
+} 
 
-const reservedSeats = new Set([...INITIAL_RESERVED, ...loadSavedSeats()]);
+const reservedSeats = new Set(concert.reserved);
 
 function saveSeats(ids) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...loadSavedSeats(), ...ids])); }
@@ -79,8 +75,10 @@ function openSeatModal(seat) {
   const id = seat.dataset.seatId;
   if (reservedSeats.has(id) || cart.some(item => item.id === id)) return;
 
+
   pendingSeat = {
     id,
+    category: seat.dataset.category,
     sectionName: seat.dataset.sectionName,
     seatLabel: seat.dataset.seatLabel,
     price: getPrice(concert, seat.dataset.category)
@@ -181,8 +179,27 @@ function closeTicketModal() {
   $('ticket-modal').hidden = true;
 }
 
-function confirmReservation() {
+
+async function confirmReservation() {
   if (!cart.length) return;
+
+  // Enregistrement en base (reserver.php)
+  const reponse = await fetch('reserver.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ concert: concert.id, places: cart })
+  });
+  if (reponse.status === 401) {
+    alert('Connectez-vous pour réserver.');
+    window.location.href = 'login.html';
+    return;
+  }
+  if (!reponse.ok) {
+    const resultat = await reponse.json();
+    alert('Erreur : ' + resultat.erreur);
+    return;
+  }
+
 
   // On garde les informations avant de vider le panier
   const bookedItems = [...cart];
@@ -190,7 +207,7 @@ function confirmReservation() {
   const reference = 'ECH-' + Date.now().toString().slice(-8);
 
   bookedItems.forEach(item => reservedSeats.add(item.id));
-  saveSeats(bookedItems.map(item => item.id));
+  
 
   cart = [];
   renderCart();

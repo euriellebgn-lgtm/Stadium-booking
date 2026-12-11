@@ -1,5 +1,6 @@
 <?php
 require_once 'config.php';
+exiger_admin();
 
 // 1. AJOUT D'UNE SALLE
 if (isset($_POST['valider'])) {

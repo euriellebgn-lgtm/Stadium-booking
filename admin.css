@@ -1,0 +1,95 @@
+.top {
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-glass);
+  background: var(--bg-card);
+}
+
+.sidebar-mini {
+  padding: 1rem 2rem;
+  color: var(--text-muted);
+}
+
+.sidebar-mini a,
+.content a {
+  color: var(--pink-accent);
+  text-decoration: none;
+}
+
+.sidebar-mini a:hover,
+.content a:hover {
+  color: var(--pink-hover);
+}
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.form-container,
+.content {
+  margin: 1rem 2rem 2rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+}
+
+.form-container h2,
+.content h2 {
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  color-scheme: dark;
+}
+
+/* Les <br> des formulaires ne sont plus utiles avec la mise en colonne */
+.form-group br {
+  display: none;
+}
+
+.btn-form {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-accent);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-glass);
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.content th,
+.content td {
+  padding: 0.5rem;
+  border: 1px solid var(--border-glass);
+  text-align: left;
+}

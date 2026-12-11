@@ -4,42 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Echo — Connexion</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="page-login">
 
+
   <div class="auth-card" id="auth-card">
     <div class="form-panel sign-up">
-      <form action="add_store_utilisateur.php" method="POST">
-        <div class="form-group">
-          <label>Nom :</label>
-          <input type="text" name="nom" maxlength="100" required><br>
-        </div>
-        <div class="form-group">
-          <label>Prénom :</label>
-          <input type="text" name="prenom" maxlength="100" required><br>
-        </div>
-        <div class="form-group">
-          <label>Email :</label>
-          <input type="email" name="email" maxlength="255" required><br>
-        </div>
-        <div class="form-group">
-          <label>Mot de passe :</label>
-          <input type="password" name="mot_de_passe" required><br>
-        </div>
-        <div>
-          <button type="submit" class="btn-form" name="valider">S'incrire</button>
-          <button type="reset" class="btn-form btn-secondary" onclick="window.location.href='index.php';">Annuler</button>
-        </div>
+      <form action="login.php" method="POST">
+        <h1>Créer un compte</h1>
+        <span>Utilisez votre e-mail pour vous inscrire</span>
+        <input type="text" placeholder="Nom" name="nom" required />
+        <input type="text" placeholder="Prénom" name="prenom" required />
+        <input type="email" placeholder="E-mail" name="email" required />
+        <input type="password" placeholder="Mot de passe" name="mot_de_passe"required />
+        <button type="submit" name="inscription">S'inscrire</button>
       </form>
     </div>
 
     <div class="form-panel sign-in">
       <form action="login.php" method="POST">
         <h1>Connexion</h1>
-        <span>Utilisez votre e-mailet votre mot de passe</span>
-        <input type="email" placeholder="E-mail" name="email" required />
-        <input type="password" placeholder="Mot de passe" name="password" required />
-        <button type="submit">Se connecter</button>
+        <span>Utilisez votre e-mail et votre mot de passe</span>
+        <input type="email" name="email" placeholder="E-mail" required />
+        <input type="password" name="mot_de_passe" placeholder="Mot de passe" required />
+        <button type="submit" name="connexion">Se connecter</button>
       </form>
     </div>
 
@@ -59,5 +48,6 @@
     </div>
   </div>
 
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,5 +1,8 @@
 <?php
     require_once "config.php";
+    exiger_admin();
+
+
     if (!isset($_SESSION['id_utilisateur'])) {
         header("Location: login.html");
         exit();
@@ -19,16 +22,16 @@
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$nom_scene, $genre_musical, $biographie, $photo_url, $id_manager]);
 
-        header("Location: index.php");
+        header("Location: formulaire_artiste.php");
         exit();
-    }
+    } 
 
     if (isset($_GET['action']) && $_GET['action'] === 'del') {
         $id_artiste = $_GET['id'];
-        $sql = "DELETE FROM artiste WHERE id = ?";
+        $sql = "DELETE FROM artiste WHERE id_artiste = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$id_artiste]);
-        header("Location: manager_index.php");
+        header("Location: formulaire_artiste.php");
         exit();
     }
     

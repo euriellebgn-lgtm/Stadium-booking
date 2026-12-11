@@ -1,5 +1,7 @@
 <?php
 require_once 'config.php';
+exiger_admin();
+
 
 // 1. AJOUT D'UN UTILISATEUR
 if (isset($_POST['valider'])) {
@@ -54,13 +56,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'del') {
     }
 
     try {
-        // Vérifier ON DELETE RESTRICT sur artiste et billet
-        $checkArtistes = $pdo->prepare("SELECT COUNT(*) FROM artiste WHERE id_manager = :id");
-        $checkArtistes->execute([':id' => $id_utilisateur]);
-        if ($checkArtistes->fetchColumn() > 0) {
-            die("⚠️ Impossible de supprimer : cet utilisateur gère encore un ou plusieurs artistes.");
-        }
-
+        // Vérifier ON DELETE RESTRICT sur billet
         $checkBillets = $pdo->prepare("SELECT COUNT(*) FROM billet WHERE id_acheteur = :id");
         $checkBillets->execute([':id' => $id_utilisateur]);
         if ($checkBillets->fetchColumn() > 0) {

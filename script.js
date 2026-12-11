@@ -2,65 +2,6 @@
 /* Supplément de chaque catégorie par rapport au tarif de la Fosse (= "à partir de"). */
 const SUPPLEMENTS = { fosse: 0, cat2: 30, cat3: 50, cat1: 60, vip: 90 };
 
-const concerts = [
-  {
-    id: 1,
-    artist: "Aurora Pulse",
-    genre: "Synthwave & Électro",
-    date: "2026-06-14",
-    displayDate: "14 juin 2026",
-    time: "20h30",
-    location: "Montpellier — Zénith Sud",
-    price: 39,
-    placesLeft: "Places disponibles",
-    image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80",
-    description: "Un show immersif mêlant synthétiseurs analogiques, visuels laser violets et percussions live pour ouvrir la saison estivale.",
-    lineup: ["Aurora Pulse (Headliner)", "Kairo Wave (1re partie)", "DJ Nocturne"]
-  },
-  {
-    id: 2,
-    artist: "Neon Echo",
-    genre: "Indie Pop & Dream Electropop",
-    date: "2026-06-21",
-    displayDate: "21 juin 2026",
-    time: "19h45",
-    location: "Lyon — Halle Tony Garnier",
-    price: 45,
-    placesLeft: "Dernières places",
-    image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80",
-    description: "Une soirée festive et aérienne autour du nouvel album de Neon Echo, avec scénographie lumineuse et reprise des titres phares en chœur.",
-    lineup: ["Neon Echo", "Léna Sol", "Collectif Prism"]
-  },
-  {
-    id: 3,
-    artist: "Velvet Horizon",
-    genre: "Alternative Rock & Shoegaze",
-    date: "2026-07-03",
-    displayDate: "3 juillet 2026",
-    time: "21h00",
-    location: "Paris — Accor Arena",
-    price: 52,
-    placesLeft: "Places disponibles",
-    image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80",
-    description: "Guitares saturées, nappes atmosphériques et mise en scène grand format pour l'unique date estivale de Velvet Horizon en France.",
-    lineup: ["Velvet Horizon", "The Static Bloom", "Sora"]
-  },
-  {
-    id: 4,
-    artist: "Midnight Mirage",
-    genre: "House & Future Bass",
-    date: "2026-07-18",
-    displayDate: "18 juillet 2026",
-    time: "22h00",
-    location: "Marseille — Le Dôme",
-    price: 34,
-    placesLeft: "Places disponibles",
-    image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
-    description: "Un set nocturne haute énergie avec système son spatialisé, jeux de lumières roses et invités surprises tout au long de la nuit.",
-    lineup: ["Midnight Mirage", "Vespera", "Milo T."]
-  }
-];
-
 /* Prix d'une place : tarif Fosse du concert + supplément de la catégorie */
 function getPrice(concert, category) {
   return concert.price + SUPPLEMENTS[category];
@@ -188,7 +129,7 @@ if (detailContainer) {
     </div>
   `;
 }
-
+ 
 /* 
    Connexion / inscription (login.html)
     */
@@ -198,8 +139,27 @@ if (authCard) {
   document.getElementById("show-register").addEventListener("click", () => authCard.classList.add("active"));
   document.getElementById("show-login").addEventListener("click", () => authCard.classList.remove("active"));
 
-  // Pas encore de serveur : on évite simplement le rechargement de la page
-  authCard.querySelectorAll("form").forEach((form) =>
-    form.addEventListener("submit", (e) => e.preventDefault())
-  );
+  /* authCard.querySelector(".sign-up form").addEventListener("submit", (e) => e.preventDefault());*/
+}
+
+/*Après connexion */
+const boutonConnexion = document.querySelector('.nav-actions a[href="login.html"]');
+if (boutonConnexion && document.cookie.includes("connecte=1")) {
+  boutonConnexion.href = "logout.php";
+  boutonConnexion.textContent = "Déconnexion";
+
+  const lienBillets = document.createElement("a");
+  lienBillets.href = "mesbillets.php";
+  lienBillets.textContent = "Mes billets";
+  lienBillets.className = "btn-outline";
+  boutonConnexion.before(lienBillets);
+} 
+
+const menu = document.querySelector('.nav-actions');
+if (menu && document.cookie.includes("admin=1")) {
+  const lienAdmin = document.createElement('a');
+  lienAdmin.href = 'formulaire_concert.php';
+  lienAdmin.textContent = 'Admin';
+  menu.prepend(lienAdmin);
+  
 }

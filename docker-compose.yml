@@ -16,10 +16,10 @@ services:
       POSTGRES_USER: "postgres"
       POSTGRES_PASSWORD: "12345678@"
       POSTGRES_DB: "base_de_donnee"
-    ports:
-      - "5432:5432"
+    
     volumes:
       - pg_data:/var/lib/postgresql/data
+      - ./base_de_donnee.sql:/docker-entrypoint-initdb.d/base_de_donnee.sql
 
   pgadmin:
     image: dpage/pgadmin4
