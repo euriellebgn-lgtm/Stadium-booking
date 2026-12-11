@@ -29,7 +29,7 @@ if (isset($_POST['valider'])) {
             ':capacite_max' => $capacite_max
         ]);
 
-        header('Location: form_salle.php?msg=created');
+        header('Location: formulaire_salle.php?msg=created');
         exit();
 
     } catch (PDOException $e) {
@@ -58,7 +58,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'del') {
         $stmt = $pdo->prepare("DELETE FROM salle WHERE id_salle = :id");
         $stmt->execute([':id' => $id_salle]);
 
-        header('Location: form_salle.php?msg=deleted');
+        header('Location: formulaire_salle.php?msg=deleted');
         exit();
 
     } catch (PDOException $e) {
@@ -93,7 +93,7 @@ if (isset($_POST['enregistrer'])) {
             ':id'           => $id_salle
         ]);
 
-        header('Location: form_salle.php?msg=updated');
+        header('Location: formulaire_salle.php?msg=updated');
         exit();
 
     } catch (PDOException $e) {

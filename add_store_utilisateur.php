@@ -32,7 +32,7 @@ if (isset($_POST['valider'])) {
             ':role'   => $role
         ]);
 
-        header('Location: form_utilisateur.php?msg=created');
+        header('Location: formulaire_utilisateur.php?msg=created');
         exit();
 
     } catch (PDOException $e) {
@@ -70,7 +70,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'del') {
         $stmt = $pdo->prepare("DELETE FROM utilisateur WHERE id_utilisateur = :id");
         $stmt->execute([':id' => $id_utilisateur]);
 
-        header('Location: form_utilisateur.php?msg=deleted');
+        header('Location: formulaire_utilisateur.php?msg=deleted');
         exit();
 
     } catch (PDOException $e) {
@@ -111,7 +111,7 @@ if (isset($_POST['enregistrer'])) {
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
 
-        header('Location: form_utilisateur.php?msg=updated');
+        header('Location: formulaire_utilisateur.php?msg=updated');
         exit();
 
     } catch (PDOException $e) {

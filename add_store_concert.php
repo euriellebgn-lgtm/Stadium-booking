@@ -14,8 +14,10 @@ if (isset($_POST['valider'])) {
         die("❌ Erreur : Tous les champs obligatoires doivent être remplis.");
     }
 
+    // Récupération et sauvegarde de l'image (renvoie le chemin ou null si aucune image envoyée)
+    $affiche_url = handleUpload('affiche', 'uploads/concerts/');
+
     try {
-        // Vérifier que la salle existe bien
         $checkSalle = $pdo->prepare("SELECT id_salle FROM salle WHERE id_salle = :id_salle");
         $checkSalle->execute([':id_salle' => $id_salle]);
 
@@ -23,9 +25,8 @@ if (isset($_POST['valider'])) {
             die("⚠️ Erreur : La salle sélectionnée n'existe pas.");
         }
 
-        // Insertion (le trigger verifier_salle_libre et chk_concert_dates s'exécutent automatiquement)
-        $sql = "INSERT INTO concert (titre, description, date_heure_debut, date_heure_fin, statut, id_salle) 
-                VALUES (:titre, :description, :debut, :fin, :statut, :id_salle)";
+        $sql = "INSERT INTO concert (titre, description, date_heure_debut, date_heure_fin, statut, id_salle, affiche_url) 
+                VALUES (:titre, :description, :debut, :fin, :statut, :id_salle, :affiche_url)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
             ':titre'       => $titre,
@@ -33,14 +34,14 @@ if (isset($_POST['valider'])) {
             ':debut'       => $debut,
             ':fin'         => $fin,
             ':statut'      => $statut,
-            ':id_salle'    => $id_salle
+            ':id_salle'    => $id_salle,
+            ':affiche_url' => $affiche_url
         ]);
 
-        header('Location: form_concert.php?msg=created');
+        header('Location: manager_index.php?msg=created');
         exit();
 
     } catch (PDOException $e) {
-        // P0001 = RAISE EXCEPTION (ton trigger verifier_salle_libre)
         if ($e->getCode() === 'P0001') {
             echo "⚠️ Conflit de planning : " . htmlspecialchars($e->getMessage());
         } elseif ($e->getCode() === '23514') {
@@ -76,7 +77,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'del') {
         $stmt = $pdo->prepare("DELETE FROM concert WHERE id_concert = :id");
         $stmt->execute([':id' => $id_concert]);
 
-        header('Location: form_concert.php?msg=deleted');
+        header('Location: manager_index.php?msg=deleted');
         exit();
 
     } catch (PDOException $e) {
@@ -93,11 +94,12 @@ if (isset($_POST['enregistrer'])) {
     $fin         = str_replace('T', ' ', $_POST['date_heure_fin'] ?? '');
     $statut      = $_POST['statut'] ?? 'BROUILLON';
     $id_salle    = $_POST['id_salle'] ?? null;
+    $affiche_url = handleUpload('affiche', 'uploads/concerts/');
 
     try {
         $sql = "UPDATE concert 
                 SET titre = :titre, description = :description, date_heure_debut = :debut, 
-                    date_heure_fin = :fin, statut = :statut, id_salle = :id_salle 
+                    date_heure_fin = :fin, statut = :statut, id_salle = :id_salle, affiche_url = :affiche_url 
                 WHERE id_concert = :id";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
@@ -107,10 +109,11 @@ if (isset($_POST['enregistrer'])) {
             ':fin'         => $fin,
             ':statut'      => $statut,
             ':id_salle'    => $id_salle,
+            ':affiche_url' => $affiche_url,
             ':id'          => $id_concert
         ]);
 
-        header('Location: form_concert.php?msg=updated');
+        header('Location: manager_index.php?msg=updated');
         exit();
 
     } catch (PDOException $e) {

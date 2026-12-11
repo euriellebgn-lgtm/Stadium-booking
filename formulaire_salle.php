@@ -6,6 +6,10 @@
     <head>
         <meta charset="utf-8"/>
         <title>Formulaire : Salle</title>
+        <link rel="stylesheet" href="css/style1.css"/>
+        <link rel="stylesheet" href="fontawesome/css/all.min.css">
+        <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://googleapis.com"/>
     </head>
     <body>
         <header class="top">

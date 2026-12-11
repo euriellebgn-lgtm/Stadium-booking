@@ -179,3 +179,24 @@ CREATE TRIGGER trigger_verifier_salle_libre
     FOR EACH ROW
     EXECUTE FUNCTION verifier_salle_libre();
 
+ALTER TABLE concert ADD COLUMN affiche_url VARCHAR(500);
+Select * from salle;
+
+CREATE OR REPLACE FUNCTION verifier_max_artistes_par_concert()
+RETURNS TRIGGER AS $vma$
+BEGIN
+    IF (SELECT COUNT(*) FROM concert_artiste WHERE id_concert = NEW.id_concert) >= 10 THEN
+        RAISE EXCEPTION 'Un concert ne peut pas avoir plus de 10 artistes.';
+    END IF;
+    RETURN NEW;
+END;
+$vma$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trigger_verifier_max_artistes_par_concert ON concert_artiste;
+CREATE TRIGGER trigger_verifier_max_artistes_par_concert
+    BEFORE INSERT ON concert_artiste
+    FOR EACH ROW
+    EXECUTE FUNCTION verifier_max_artistes_par_concert();
+
+ALTER TABLE concert_artiste ADD CONSTRAINT chk_artiste_unique_per_concert UNIQUE (id_concert, id_artiste, ordre_passage);
+ALTER TABLE concert_artiste ADD COLUMN ordre_passage CHECK (ordre_passage >= 1 AND ordre_passage <= 10) DEFAULT 1;

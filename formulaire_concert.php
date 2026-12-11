@@ -10,6 +10,10 @@
     <head>
         <meta charset="utf-8"/>
         <title>Formulaire : Concert</title>
+        <link rel="stylesheet" href="css/style1.css"/>
+        <link rel="stylesheet" href="fontawesome/css/all.min.css">
+        <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://googleapis.com"/>
     </head>
     <body>
         <header class="top">
@@ -21,7 +25,7 @@
             </aside>
             <nav class="sidebar-menu form-container">
                 <u><h2>Formulaire d'ajout d'un concert</h2></u>
-                <form action="add_store_concert.php" method="POST">
+                <form action="add_store_concert.php" method="POST" enctype="multipart/form-data">
                     <div class="form-group">
                         <label>Titre du concert :</label>
                         <input type="text" name="titre" maxlength="200" required><br>
@@ -40,6 +44,11 @@
                     <div class="form-group">
                         <label>Date et heure de fin :</label>
                         <input type="datetime-local" name="date_heure_fin" required><br>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Affiche :</label>
+                        <input type="file" name="affiche_url" accept="image/*"><br>
                     </div>
 
                     <div class="form-group">
@@ -65,7 +74,7 @@
                     </div>
 
                     <div>
-                        <button type="submit" class="btn-form" name="valider">Ajouter</button>
+                        <button type="submit" class="btn-form" name="valider">Créer le concert</button>
                         <button type="reset" class="btn-form btn-secondary" onclick="window.location.href='index.php';">Annuler</button>
                     </div>
                 </form>
